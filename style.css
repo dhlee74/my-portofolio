@@ -1,0 +1,117 @@
+/* 색상은 여기에서 한 번에 변경 */
+:root {
+  color-scheme: dark;
+  --bg: #14172a;
+  --surface: #1f2338;
+  --surface-deep: #191c30;
+  --line: #2f3555;
+  --text: #eceefb;
+  --text-muted: #a9afd0;
+  --primary: #667eea;
+  --primary-light: #c3ccff;
+  --accent: #ff6b6b;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Pretendard", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  line-height: 1.6;
+  word-break: keep-all;
+}
+
+.page {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: clamp(40px, 9vw, 96px) 20px;
+}
+
+/* 소개 영역 */
+.intro {
+  margin-bottom: 40px;
+}
+
+.intro h1 {
+  font-size: clamp(2rem, 6vw, 3rem);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.intro p {
+  margin-top: 12px;
+  color: var(--text-muted);
+}
+
+/* 카드 목록 (화면이 좁아지면 자동으로 줄바꿈) */
+.projects {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+  gap: 20px;
+  list-style: none;
+}
+
+/* 카드 전체가 링크 */
+.card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  color: inherit;
+  text-decoration: none;
+  transition: border-color 0.2s, transform 0.2s;
+}
+
+.card:hover {
+  border-color: var(--primary);
+  transform: translateY(-4px);
+}
+
+.card:focus-visible {
+  outline: 3px solid var(--primary-light);
+  outline-offset: 3px;
+}
+
+/* 프로젝트 미리보기 그림 */
+.preview {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: var(--surface-deep);
+  border-bottom: 1px solid var(--line);
+}
+
+.card-body {
+  padding: 20px;
+}
+
+.card h2 {
+  font-size: 1.25rem;
+  line-height: 1.4;
+}
+
+.card p {
+  margin-top: 6px;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+/* 움직임을 줄이도록 설정한 사용자를 위한 처리 */
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    transition: none;
+  }
+
+  .card:hover {
+    transform: none;
+  }
+}

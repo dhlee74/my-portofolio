@@ -1,0 +1,140 @@
+/* 테마 색상 */
+:root {
+  --primary: #667eea;
+  --primary-dark: #4c5fd5;
+  --background: #f1f3fb;
+  --surface: #ffffff;
+  --text: #2d3148;
+  --muted: #6b7089;
+  --border: #dfe2f0;
+  --danger: #c93545;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* 카드를 화면 중앙에 배치 */
+body {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 24px 16px;
+  background: var(--background);
+  color: var(--text);
+  font-family: "Pretendard", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+}
+
+.card {
+  width: 100%;
+  max-width: 420px;
+  padding: 32px 28px;
+  background: var(--surface);
+  border-radius: 16px;
+  box-shadow: 0 8px 28px rgba(45, 49, 72, 0.1);
+}
+
+.title {
+  margin-bottom: 24px;
+  font-size: 1.6rem;
+  text-align: center;
+}
+
+/* 입력 영역 */
+.converter-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.currencies {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+.field {
+  flex: 1;
+  min-width: 0;
+}
+
+.field label {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.field input,
+.field select {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  color: inherit;
+  font: inherit;
+}
+
+.field input::placeholder {
+  color: var(--muted);
+}
+
+/* 변환 버튼 */
+.converter-form button {
+  padding: 12px 20px;
+  border: none;
+  border-radius: 10px;
+  background: var(--primary-dark);
+  color: #ffffff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: filter 0.15s;
+}
+
+.converter-form button:hover:not(:disabled) {
+  filter: brightness(0.9);
+}
+
+.converter-form button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* 통화 바꾸기 버튼 (변환 버튼보다 눈에 덜 띄게 표시) */
+.converter-form .swap {
+  flex-shrink: 0;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--primary-dark);
+}
+
+/* 키보드 포커스 표시 */
+input:focus-visible,
+select:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+/* 결과 표시 영역 (비어 있어도 카드 높이가 변하지 않도록 최소 높이 지정) */
+.result {
+  min-height: 1.5em;
+  margin-top: 24px;
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.5;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+/* 안내 및 오류 문구 */
+.result.error {
+  color: var(--danger);
+  font-size: 1rem;
+}

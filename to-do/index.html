@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>나의 할일 목록</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="main.js" defer></script>
+</head>
+<body>
+  <main class="card">
+    <h1 class="title">나의 할일 목록</h1>
+
+    <!-- 할일 입력 영역 (Enter 키로도 추가됨) -->
+    <form class="todo-form" id="todo-form">
+      <input type="text" id="todo-input" placeholder="할일을 입력하세요" aria-label="할일" autocomplete="off">
+      <button type="submit">추가</button>
+    </form>
+
+    <!-- 필터 버튼 (선택된 버튼은 aria-pressed="true") -->
+    <div class="filters" id="filters" role="group" aria-label="할일 필터">
+      <button type="button" data-filter="all" aria-pressed="true">전체</button>
+      <button type="button" data-filter="active" aria-pressed="false">진행중</button>
+      <button type="button" data-filter="done" aria-pressed="false">완료</button>
+    </div>
+
+    <!-- 할일 개수 (숫자는 main.js에서 갱신) -->
+    <p class="todo-count" id="todo-count" role="status">전체 0개, 완료 0개</p>
+
+    <!-- 할일 목록 영역 (항목은 main.js에서 추가) -->
+    <ul class="todo-list" id="todo-list"></ul>
+    <p class="empty" id="empty">아직 등록된 할일이 없습니다</p>
+
+    <!-- 완료된 항목 일괄 삭제 (완료된 항목이 없으면 비활성화) -->
+    <button type="button" class="clear-done" id="clear-done" disabled>완료된 항목 삭제</button>
+  </main>
+</body>
+</html>

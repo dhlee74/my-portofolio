@@ -1,0 +1,142 @@
+/* 테마 색상 */
+:root {
+  --primary: #667eea;
+  --primary-dark: #5265d1;
+  --background: #eef0fb;
+  --text: #2d3142;
+  --muted: #6b7086;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 16px;
+  background: var(--background);
+  color: var(--text);
+  font-family: "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+}
+
+.card {
+  padding: 24px;
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 8px 30px rgba(45, 49, 66, 0.12);
+  text-align: center;
+}
+
+h1 {
+  font-size: 24px;
+}
+
+/* 점수 */
+.scores {
+  display: flex;
+  justify-content: space-between;
+  margin: 16px 0 12px;
+  color: var(--muted);
+}
+
+.scores strong {
+  margin-left: 4px;
+  color: var(--primary-dark);
+  font-size: 20px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 난이도 선택과 일시정지 */
+.controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  color: var(--muted);
+}
+
+.controls select {
+  margin-left: 4px;
+  padding: 7px 8px;
+  border: 1px solid #c9cde0;
+  border-radius: 8px;
+  background: #fff;
+  color: var(--text);
+  font: inherit;
+}
+
+.controls button {
+  min-width: 104px;
+  padding: 8px 16px;
+}
+
+.controls select:focus-visible,
+.controls button:focus-visible {
+  outline-color: var(--text);
+}
+
+/* 게임 화면 */
+.board {
+  position: relative;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+canvas {
+  display: block;
+  max-width: 100%;
+}
+
+/* 시작 / 게임 오버 화면 */
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  background: rgba(25, 28, 46, 0.75);
+  color: #fff;
+}
+
+/* display: flex가 hidden 속성을 덮어쓰지 않도록 처리 */
+.overlay[hidden] {
+  display: none;
+}
+
+button {
+  padding: 12px 28px;
+  border: none;
+  border-radius: 8px;
+  background: var(--primary);
+  color: #fff;
+  font: inherit;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:hover:not(:disabled) {
+  background: var(--primary-dark);
+}
+
+button:disabled,
+select:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+button:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 2px;
+}
+
+.help {
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 14px;
+}

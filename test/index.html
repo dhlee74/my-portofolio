@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>환율변환기</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="main.js" defer></script>
+</head>
+<body>
+  <main class="card">
+    <h1 class="title">환율변환기</h1>
+
+    <!-- 입력값 검사는 main.js에서 처리하므로 브라우저 기본 검사는 끔 -->
+    <form class="converter-form" id="converter-form" novalidate>
+      <div class="field">
+        <label for="amount">금액</label>
+        <input type="number" id="amount" min="0" step="any" placeholder="금액을 입력하세요" autocomplete="off">
+      </div>
+
+      <div class="currencies">
+        <div class="field">
+          <label for="from">From</label>
+          <select id="from">
+            <option value="USD" selected>USD</option>
+            <option value="EUR">EUR</option>
+            <option value="KRW">KRW</option>
+            <option value="JPY">JPY</option>
+          </select>
+        </div>
+
+        <!-- From과 To 통화를 서로 바꾸는 버튼 -->
+        <button type="button" class="swap" id="swap" aria-label="From과 To 통화 바꾸기" title="통화 바꾸기">⇄</button>
+
+        <div class="field">
+          <label for="to">To</label>
+          <select id="to">
+            <option value="USD">USD</option>
+            <option value="EUR">EUR</option>
+            <option value="KRW" selected>KRW</option>
+            <option value="JPY">JPY</option>
+          </select>
+        </div>
+      </div>
+
+      <button type="submit" id="convert">변환</button>
+    </form>
+
+    <!-- 결과 표시 영역 (내용은 main.js에서 갱신) -->
+    <p class="result" id="result" role="status"></p>
+  </main>
+</body>
+</html>
